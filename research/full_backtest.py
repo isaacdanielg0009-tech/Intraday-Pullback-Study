@@ -93,6 +93,12 @@ def merge(root: Path, start: str, end: str, out_json: Path, ver="v1"):
     summ["strategy_return_on_10k_pct"] = round(summ.get("total_net_usd", 0) / 100, 2)
     summ["spy_buy_hold_pct"] = round((last / first - 1) * 100, 2)
     rb, same = means("rb"), means("same")
+    days = [p["day"] for p in P]
+    spy_c = {r[0]: r[3] for r in spy}
+    spy_days = sorted(d for d in spy_c if d <= days[-1])
+    spy_daily = [(spy_c[d] / spy_c[spy_days[spy_days.index(d) - 1]] - 1) * 100 for d in days]
+    summ["risk_adjusted"] = {"strategy": metrics.risk_adjusted(metrics.daily_returns(trades, days)),
+                             "spy": metrics.risk_adjusted(spy_daily)}
     res = {"kind": f"full backtest, RULES {ver}", "news_failures": sum(r.get("news_failures", 0) for r in raw), "first_day": P[0]["day"], "last_day": P[-1]["day"], "days": len(P),
            "median_universe": sorted(p["universe"] for p in P)[len(P) // 2],
            "days_with_candidates": sum(1 for p in P if p["candidates"]), "summary": summ,

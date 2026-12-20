@@ -165,3 +165,12 @@ def test_backtest_day_and_benchmarks():
     assert s["trades"] == 5 and s["win_rate_pct"] == 100 and s["expectancy_2x_costs_pct"] < s["expectancy_pct"]
     assert metrics.p_value(0.0, [-1, 1, 2, -2]) == 0.5
     assert set(metrics.standard_breakdowns(trades)) == {"news", "gap_size", "direction", "signal_time"}
+
+
+def test_sharpe_sortino():
+    from ips import metrics
+    assert metrics.daily_returns([{"day": "a", "net_pct": 1.0}, {"day": "a", "net_pct": 3.0}], ["a", "b"]) == [2.0, 0.0]
+    r = metrics.risk_adjusted([1.0, -0.5, 0.5, -0.5, 1.0])
+    assert r["sharpe"] > 0 and r["sortino"] > r["sharpe"] and r["max_drawdown_pct"] == -0.5
+    flat = metrics.risk_adjusted([0.1] * 10)
+    assert flat["sharpe"] is None and flat["sortino"] is None    # no volatility, no downside

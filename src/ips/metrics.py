@@ -42,6 +42,34 @@ def bootstrap_ci(xs, seed=11, resamples=10_000, alpha=0.05):
     return ms[int(alpha / 2 * resamples)], ms[int((1 - alpha / 2) * resamples) - 1]
 
 
+def daily_returns(trades: list[dict], days: list[str]) -> list[float]:
+    """One % return per trading day: the day's trades share one capital unit equally; 0 on no-trade days."""
+    by = {}
+    for t in trades:
+        by.setdefault(t["day"], []).append(t["net_pct"])
+    return [sum(by[d]) / len(by[d]) if d in by else 0.0 for d in days]
+
+
+def risk_adjusted(daily_pct: list[float], periods=252) -> dict:
+    """Annualized Sharpe and Sortino (risk-free rate 0), and max drawdown of the compounded daily series."""
+    n = len(daily_pct)
+    if n < 2:
+        return {}
+    r = [x / 100 for x in daily_pct]
+    m = sum(r) / n
+    sd = (sum((x - m) ** 2 for x in r) / (n - 1)) ** 0.5
+    down = (sum(min(x, 0) ** 2 for x in r) / n) ** 0.5
+    eq = peak = 1.0
+    dd = 0.0
+    for x in r:
+        eq *= 1 + x
+        peak = max(peak, eq)
+        dd = min(dd, eq / peak - 1)
+    return {"sharpe": round(m / sd * periods ** 0.5, 2) if sd else None,
+            "sortino": round(m / down * periods ** 0.5, 2) if down else None,
+            "total_return_pct": round((eq - 1) * 100, 2), "max_drawdown_pct": round(dd * 100, 2), "days": n}
+
+
 def cluster_ci(trades, seed=11, resamples=10_000, alpha=0.05):
     """Bootstrap that resamples whole days, since trades on the same day share market moves."""
     by = {}
