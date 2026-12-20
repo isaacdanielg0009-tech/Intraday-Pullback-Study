@@ -21,3 +21,4 @@
 
 ## 2026-12-20
 - Full in-sample backtest finished: v1 fails (−0.158% a trade, by-day CI −0.238% to −0.073%, 1,627 trades). v2 not testable on 2023–2024. Reports committed.
+- Added H6 (golden cross) runner; `scripts/mac/run_h6_h8.command` runs H6 then H8.
