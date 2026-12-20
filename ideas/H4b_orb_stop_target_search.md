@@ -31,3 +31,16 @@ All 36 combinations had a negative average across SPY and QQQ (full table: [`H4b
 - **Stop 25% of the opening range's width, target +1.00%**: SPY +0.021%, QQQ −0.023%, average −0.001% per trade (207 and 204 trades).
 
 This choice is committed before the held-out run.
+
+## Step 3 result: held-out period (2025-10-01 to 2026-05-29), run once
+
+| | SPY | QQQ | Pooled |
+|---|---|---|---|
+| Trades | 165 | 158 | 323 |
+| Win rate | 20.6% | 31.0% | 25.7% |
+| Mean per trade | −0.009% | +0.046% | +0.018% |
+| Median trade | −0.09% | −0.13% | −0.11% |
+| 95% CI, mean | −0.047% to +0.033% | −0.012% to +0.109% | −0.017% to +0.054% |
+| Sum of trades | −1.5% | +7.3% | +5.8% |
+
+**H4b fails** the pre-set test: SPY is negative, the pooled interval includes zero, and the median trade is negative. The two symbols also swapped places: in the search period SPY was positive and QQQ negative, and in the held-out period it reversed. That flip is what noise looks like. Idea closed.
