@@ -39,6 +39,11 @@ results/            backtest and forward-test reports
 
 On the Mac, `scripts/mac/study_day.command` runs a full day: the thesis at 09:01 and the signal watcher from 10:14 until every trade has exited (about 12:25). `scripts/mac/install_schedule.command` starts it at 8:58 on weekdays; holidays are skipped. To add my own picks for the human arm, double-click `scripts/mac/add_picks.command`: before 09:30 the picks count for that day, after 09:30 for the next trading day, and they're committed to GitHub the moment they're saved. Log files dated before 2026-12-28 are pipeline tests and are not part of the results.
 
+## Backtest
+
+- `research/proxy_backtest.py`: a quick in-sample run on a local data copy ([results](results/backtest_proxy_insample_v1.md)).
+- `research/full_backtest.py`: the real in-sample backtest from Alpaca history, 2023-01-03 to 2025-06-30, with delisted stocks included. On the Mac, double-click `scripts/mac/run_backtest.command`; it resumes if stopped. The out-of-sample run is refused until the in-sample report is committed.
+
 ## Timeline
 
 | Dates | Step |

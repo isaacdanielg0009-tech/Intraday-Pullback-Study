@@ -12,3 +12,4 @@
 - **Froze RULES v1** (moved up from Dec 27), before any trade outcome was computed.
 - Ran the in-sample proxy backtest on local data (results/backtest_proxy_insample_v1.md): −0.04% per trade after costs, CI −0.25% to +0.18%.
 - Added `scripts/mac/add_picks.command` for entering human-arm picks.
+- Added the full in-sample backtest (`research/full_backtest.py`, `src/ips/history.py`) and its Mac runner.
