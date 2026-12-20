@@ -7,6 +7,7 @@ REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$REPO"
 source ~/.zshrc 2>/dev/null          # Alpaca keys live in ~/.zshrc, never in the repo
 export PYTHONPATH="$REPO/src"
+export PYTHONUNBUFFERED=1   # show log lines as they happen
 PY="${PYTHON:-python3}"
 mkdir -p data
 LOG="$REPO/data/console_$(date +%F).log"   # data/ is gitignored

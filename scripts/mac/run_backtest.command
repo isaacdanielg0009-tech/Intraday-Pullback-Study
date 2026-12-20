@@ -6,6 +6,7 @@
 cd "$(dirname "$0")/../.."
 source ~/.zshrc 2>/dev/null
 export PYTHONPATH="$PWD/src"
+export PYTHONUNBUFFERED=1   # show progress lines as they happen
 PY="${PYTHON:-python3}"
 mkdir -p data
 git pull --ff-only -q || echo "!! git pull failed; using the local copy"
