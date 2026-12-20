@@ -30,3 +30,21 @@ The local ~170-stock list was chosen in 2026, so its most volatile names are sto
 ## What would count
 
 Per-trade mean after costs above zero with a by-day bootstrap interval above zero, a positive median trade, and an account return above benchmark 1 per day invested.
+
+## Result (run once, 2026-12-20, on the survivorship-free daily data from the full backtest)
+
+Event calendar: 79 FOMC, CPI and jobs-report days for 2023-01 to 2025-06, from the Federal Reserve's and BLS's published schedules. Code: [`research/h3b_test.py`](../research/h3b_test.py). Data: [`H3b_result.json`](H3b_result.json).
+
+| | Value |
+|---|---|
+| Trades | 2,345 (average hold 1.65 sessions) |
+| Win rate | 32.7% |
+| Mean / median trade after costs | −0.26% / **−1.65%** |
+| 95% CI, mean (by entry day) | −0.91% to +0.42% |
+| Mean without the 10 best trades | −0.69% |
+| Account (equal split across open positions) | **−83.0%**, max drawdown −86.3%, Sharpe −0.72 |
+| Benchmark 1: hold the daily top-20 volatile list | −85.8%, max drawdown −89.4%, Sharpe −1.04 |
+| SPY buy-and-hold | +62.2%, max drawdown −19.0%, Sharpe 1.29 |
+| Per invested day: rule vs. benchmark 1's average day | −0.261% vs. −0.244% |
+
+**H3b fails.** The typical trade lost 1.65%; a few huge winners (GME +179% in May 2024, SBET, FNUC) pulled the average up, and a few collapses (SBET −72%, Silvergate −58% in March 2023) pulled it down. The most volatile stocks were themselves a disaster to hold over this period (−86%), which is what published research on the "low-volatility anomaly" would predict. The green-day rule didn't rescue them. Idea closed.
