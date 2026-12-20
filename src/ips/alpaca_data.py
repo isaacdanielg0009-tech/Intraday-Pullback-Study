@@ -11,6 +11,7 @@ import time
 
 DATA_URL = "https://data.alpaca.markets"
 ASSETS_URL = "https://paper-api.alpaca.markets/v2/assets"
+CALENDAR_URL = "https://paper-api.alpaca.markets/v2/calendar"
 
 
 def _keys():
@@ -75,3 +76,24 @@ class Client:
             if not tok:
                 return out
             params = {**params, "page_token": tok}
+
+    def is_trading_day(self, day):
+        rows = self.get(CALENDAR_URL, {"start": day, "end": day})
+        return any(r.get("date") == day for r in rows or [])
+
+    def option_chain(self, underlying, cp, lo, hi, exp_after, feed="indicative"):
+        """Snapshots for one underlying, strikes lo..hi, expiries after exp_after (exclusive). All pages."""
+        out = {}
+        params = {"feed": feed, "type": "call" if cp == "C" else "put", "strike_price_gte": round(lo, 2),
+                  "strike_price_lte": round(hi, 2), "expiration_date_gte": exp_after, "limit": 1000}
+        while True:
+            j = self.get(f"{DATA_URL}/v1beta1/options/snapshots/{underlying}", params)
+            out.update(j.get("snapshots") or {})
+            tok = j.get("next_page_token")
+            if not tok:
+                return out
+            params = {**params, "page_token": tok}
+
+    def option_quote(self, contract, feed="indicative"):
+        j = self.get(f"{DATA_URL}/v1beta1/options/snapshots", {"symbols": contract, "feed": feed})
+        return ((j.get("snapshots") or {}).get(contract) or {}).get("latestQuote") or {}

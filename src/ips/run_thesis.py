@@ -124,7 +124,11 @@ def main(argv=None):
     if day == now.date().isoformat() and now.time() >= datetime.strptime("09:30", "%H:%M").time() and not a.late:
         raise SystemExit("It's past 09:30 ET: a thesis written now doesn't count. Use --late to write one marked LATE.")
     repo = Path(a.repo).resolve()
-    path = run(Client(), repo, day, repo / a.cache, now)
+    api = Client()
+    if not api.is_trading_day(day):
+        print(f"{day}: market closed, nothing to do")
+        return
+    path = run(api, repo, day, repo / a.cache, now)
     if a.late:
         path.write_text("**LATE: written after 09:30, excluded from results.**\n\n" + path.read_text())
     if a.commit:

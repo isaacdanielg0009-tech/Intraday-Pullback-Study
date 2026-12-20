@@ -28,11 +28,16 @@ logs/human/         my own picks for the human arm, one file per day
 logs/thesis/        9:00 thesis files, one per trading day
 logs/signals/       10:00–10:45 signals, one file per day
 logs/trades/        simulated entries and exits, one file per day
-src/ips/            universe filter and 9:00 thesis writer (signal engine, backtest and metrics to come)
+src/ips/            universe filter, 9:00 thesis, signal engine, exits and options overlay (backtest and metrics to come)
+scripts/mac/        daily runner and schedule for the Mac
 research/           the blind feasibility check
 tests/              automated tests
 results/            backtest and forward-test reports
 ```
+
+## Running it
+
+On the Mac, `scripts/mac/study_day.command` runs a full day: the thesis at 09:01 and the signal watcher from 10:14 until every trade has exited (about 12:25). `scripts/mac/install_schedule.command` starts it at 8:58 on weekdays; holidays are skipped. Log files dated before 2026-12-28 are pipeline tests and are not part of the results.
 
 ## Timeline
 
@@ -45,6 +50,6 @@ results/            backtest and forward-test reports
 
 ## Status
 
-Rules drafted, not yet frozen. The universe filter and 9:00 thesis writer are built and tested; the signal engine is next.
+Rules drafted, not yet frozen. The full daily pipeline (thesis, signals, exits, options overlay) is built and tested; dry runs start Dec 21.
 
 Run the tests with `pip install -r requirements.txt && pytest -q`.
