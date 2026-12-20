@@ -37,7 +37,7 @@ results/            backtest and forward-test reports
 
 ## Running it
 
-On the Mac, `scripts/mac/study_day.command` runs a full day: the thesis at 09:01 and the signal watcher from 10:14 until every trade has exited (about 12:25). `scripts/mac/install_schedule.command` starts it at 8:58 on weekdays; holidays are skipped. Log files dated before 2026-12-28 are pipeline tests and are not part of the results.
+On the Mac, `scripts/mac/study_day.command` runs a full day: the thesis at 09:01 and the signal watcher from 10:14 until every trade has exited (about 12:25). `scripts/mac/install_schedule.command` starts it at 8:58 on weekdays; holidays are skipped. To add my own picks for the human arm, double-click `scripts/mac/add_picks.command`: before 09:30 the picks count for that day, after 09:30 for the next trading day, and they're committed to GitHub the moment they're saved. Log files dated before 2026-12-28 are pipeline tests and are not part of the results.
 
 ## Timeline
 
