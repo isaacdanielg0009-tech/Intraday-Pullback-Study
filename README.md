@@ -40,6 +40,12 @@ results/            backtest and forward-test reports
 
 On the Mac, `scripts/mac/study_day.command` runs a full day: the thesis at 09:01 and the signal watcher from 10:14 until every trade has exited (about 12:25). `scripts/mac/install_schedule.command` starts it at 8:58 on weekdays; holidays are skipped. To add my own picks for the human arm, double-click `scripts/mac/add_picks.command`: before 09:30 the picks count for that day, after 09:30 for the next trading day, and they're committed to GitHub the moment they're saved. Log files dated before 2026-12-28 are pipeline tests and are not part of the results.
 
+## Results so far
+
+- **v1 fails** its full in-sample backtest (2023–mid-2025, 1,627 trades): −0.16% a trade after costs, 95% interval −0.24% to −0.07%, worse than random entries. [Report](results/backtest_insample_v1.md).
+- **v2** can't be tested on 2023–2024 (no news history); its tests are Apr–Nov 2026 and the forward test. [Report](results/backtest_insample_v2.md).
+- Side ideas H2–H8 are in [`ideas/`](ideas/), each pre-registered and reported.
+
 ## Backtest
 
 - `research/proxy_backtest.py`: a quick in-sample run on a local data copy ([results](results/backtest_proxy_insample_v1.md)).

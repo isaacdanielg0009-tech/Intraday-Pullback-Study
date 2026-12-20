@@ -18,3 +18,6 @@
 - **Froze RULES v2** (news gaps only; arm `rules_news`), before any 2023–2024 data was downloaded. The thesis, signal engine and full backtest now run v1 and v2 side by side.
 - RULES v2 Amendment 1: Alpaca news history starts 2026-04, so v2 can't be backtested on 2023–2024. v2 is judged on 2026-04-01 to 2026-11-30 (out-of-sample, once) and the forward test. Made before any v2 result existed.
 - Added H8 (5-cent race) downloader and runner, `scripts/mac/run_h8.command`.
+
+## 2026-12-20
+- Full in-sample backtest finished: v1 fails (−0.158% a trade, by-day CI −0.238% to −0.073%, 1,627 trades). v2 not testable on 2023–2024. Reports committed.
