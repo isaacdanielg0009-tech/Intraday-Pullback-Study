@@ -15,3 +15,4 @@
 - Added the full in-sample backtest (`research/full_backtest.py`, `src/ips/history.py`) and its Mac runner.
 - Checked the proxy's timing lead (results/trigger_check_v1.md): no look-ahead, but not significant by day, carried by 10 of 212 trades. Added a by-day bootstrap interval to the metrics.
 - Exploratory gap-fade analysis on the proxy design months (results/fade_explore_v1.md): gaps fade on average, but no fade trade survives costs; 30 looks recorded.
+- **Froze RULES v2** (news gaps only; arm `rules_news`), before any 2023–2024 data was downloaded. The thesis, signal engine and full backtest now run v1 and v2 side by side.

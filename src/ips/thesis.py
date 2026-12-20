@@ -22,8 +22,8 @@ class Candidate:
     extra: dict = field(default_factory=dict)
 
 
-def rules_arm(pm: dict, rvol: dict) -> list[Candidate]:
-    """pm: {sym: Premarket}; rvol: {sym: float|None}. Returns at most TOP_N, best first."""
+def rules_arm(pm: dict, rvol: dict, top_n: int | None = TOP_N) -> list[Candidate]:
+    """pm: {sym: Premarket}; rvol: {sym: float|None}. Returns at most top_n (None = all), best first."""
     out = []
     for sym, p in pm.items():
         rv = rvol.get(sym)
@@ -33,7 +33,13 @@ def rules_arm(pm: dict, rvol: dict) -> list[Candidate]:
             out.append(Candidate(sym, "rules", "long" if p.gap_pct > 0 else "short", round(p.gap_pct, 2),
                                  round(p.dollar_vol), round(rv, 2)))
     out.sort(key=lambda c: (-c.pm_rvol, c.ticker))
-    return out[:TOP_N]
+    return out if top_n is None else out[:top_n]
+
+
+def news_arm(passing: list[Candidate]) -> list[Candidate]:
+    """RULES v2: v1 screens + at least one headline, filtered before ranking; top 10."""
+    from dataclasses import replace
+    return [replace(c, arm="rules_news") for c in passing if (c.headlines or 0) >= 1 and c.extra.get("news_ok", True)][:TOP_N]
 
 
 HUMAN_LINE = re.compile(r"^\s*([A-Z]{1,5})\s+(long|short)\s*[:\-]\s*(.+)$", re.I)
@@ -65,9 +71,9 @@ def render(day: str, universe_n: int, market: dict, cands: list[Candidate], prob
              f"- Universe: {universe_n} stocks",
              f"- SPY pre-market gap: {market.get('SPY', 'n/a')}%",
              f"- QQQ pre-market gap: {market.get('QQQ', 'n/a')}%", ""]
-    for arm in ("rules", "human"):
+    for arm, title in (("rules", "Rules arm, v1"), ("rules_news", "News arm, v2"), ("human", "Human arm")):
         cs = [c for c in cands if c.arm == arm]
-        lines += [f"## {arm.capitalize()} arm ({len(cs)})", ""]
+        lines += [f"## {title} ({len(cs)})", ""]
         if not cs:
             lines += ["No candidates.", ""]
             continue

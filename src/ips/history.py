@@ -162,22 +162,31 @@ class History:
             rvol[s] = premarket.relative(dv, pm_hist.get(s, []))
         for s in syms:
             pm_hist[s] = (pm_hist.get(s, []) + [pm.get(s, [None, 0.0])[1]])[-20:]
-        cands = thesis.rules_arm(feats, rvol)
+        passing = thesis.rules_arm(feats, rvol, top_n=None)
         i = all_days.index(day)
+        prev_day = all_days[i - 1] if i else day
+        news_fail = 0
+        for c in passing:                       # RULES v2 needs news for every passing stock
+            c.headlines = self.headlines(c.ticker, day, prev_day)
+            if c.headlines is None:
+                c.extra["news_ok"] = False
+                news_fail += 1
+        cands = passing[:thesis.TOP_N] + thesis.news_arm(passing)
         prev20 = all_days[max(0, i - 20):i]
         rng = random.Random(int(day.replace("-", "")))
         pool = rng.sample(syms, min(POOL, len(syms)))
         bars, prof = {}, {}
         for c in cands:
+            if c.ticker in bars:
+                continue
             got = self.minutes(c.ticker, prev20 + [day])
             bars[c.ticker] = got[day]
             prof[c.ticker] = signals.cum_profile([got[d] for d in prev20 if got[d]])
-            c.headlines = self.headlines(c.ticker, day, all_days[i - 1] if i else day)
         for s in pool:
             if s not in bars:
                 bars[s] = self.minutes(s, [day])[day]
         pool = [s for s in pool if bars.get(s)]
-        return {"day": day, "universe": len(syms), "bars": bars, "prof": prof, "pool": pool,
+        return {"day": day, "universe": len(syms), "news_failures": news_fail, "bars": bars, "prof": prof, "pool": pool,
                 "atr": {s: uni[s].atr14 for s in bars},
-                "cands": [{"ticker": c.ticker, "arm": "rules", "direction": c.direction, "gap_pct": c.gap_pct,
+                "cands": [{"ticker": c.ticker, "arm": c.arm, "direction": c.direction, "gap_pct": c.gap_pct,
                            "pm_rvol": c.pm_rvol, "headlines": c.headlines} for c in cands]}

@@ -71,7 +71,9 @@ def test_full_backtest_runs_and_merges(tmp_path):
     fb.run(Fake(), root, start, end, reps=20, log=lambda *a: None)
     files = sorted((root / "out").glob("*.json"))
     assert len(files) == 11
-    trades = [t for f in files for t in json.loads(f.read_text())["trades"]]
+    recs = [json.loads(f.read_text()) for f in files]
+    trades = [t for r in recs for t in r["v1"]["trades"]]
+    assert [t["ticker"] for r in recs for t in r["v2"]["trades"]] == [t["ticker"] for t in trades]   # every gap had news
     mondays = [d for d in DAYS[100:111] if date.fromisoformat(d).weekday() == 0]
     assert {t["day"] for t in trades} == set(mondays) and all(t["ticker"] == "GAPR" for t in trades)
     assert all(t["headlines"] == 1 for t in trades)
@@ -79,6 +81,8 @@ def test_full_backtest_runs_and_merges(tmp_path):
     fb.merge(root, start, end, out)
     res = json.loads(out.read_text())
     assert res["summary"]["trades"] == len(trades) and res["random_entry"]["runs"] == 20
+    fb.merge(root, start, end, out, "v2")
+    assert json.loads(out.read_text())["kind"] == "full backtest, RULES v2"
     # resume: a second run skips finished days and changes nothing
     fb.run(Fake(), root, start, end, reps=20, log=lambda *a: None)
     assert sorted((root / "out").glob("*.json")) == files

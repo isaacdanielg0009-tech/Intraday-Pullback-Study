@@ -74,7 +74,7 @@ class Day:
         self.sig_path = repo / "logs" / "signals" / f"{day}.csv"
         self.trade_path = repo / "logs" / "trades" / f"{day}.csv"
         self.state = {}          # ticker -> dict(scan status, trade, opt)
-        self.taken = {"rules": 0, "human": 0}
+        self.taken = {}
 
     def _append(self, path, cols, row):
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -113,16 +113,16 @@ class Day:
         new_sigs.sort(key=lambda x: (x[0], x[1]))
         for m, _, c, sc, d in new_sigs:
             st = self.state[(c["ticker"], c["arm"])]
-            if self.taken[c["arm"]] >= signals.MAX_PER_ARM:
+            if self.taken.get(c["arm"], 0) >= signals.MAX_PER_ARM:
                 st["status"] = "over_daily_limit"
                 continue
-            self.taken[c["arm"]] += 1
+            self.taken[c["arm"]] = self.taken.get(c["arm"], 0) + 1
             st.update(signal_m=m, d=d, c=c)
             self._append(self.sig_path, SIG_COLS, {
                 "logged_et": logged, "ticker": c["ticker"], "arm": c["arm"], "direction": c["direction"],
                 "signal_bar_et": hhmm(self.day, m), "vwap": round(sc.vwap, 4), "atr14": self.atr[c["ticker"]],
                 "pm_rvol": c.get("pm_rvol"), "gap_pct": c.get("gap_pct"), "headlines": c.get("headlines"),
-                "rule": "v1-pullback" + ("-LATE" if self.late else "")})
+                "rule": ("v2-news" if c["arm"] == "rules_news" else "v1-pullback") + ("-LATE" if self.late else "")})
         if new_sigs:
             self._commit(f"Signals {self.day} {logged}")
 

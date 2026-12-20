@@ -23,6 +23,8 @@ from ips.alpaca_data import Client  # noqa: E402
 from ips.history import History  # noqa: E402
 
 IN_SAMPLE = ("2023-01-03", "2025-06-30")
+V2_BACKTEST = ("2023-01-03", "2024-12-31")   # RULES_v2.md: proxy months excluded
+ARMS = {"v1": "rules", "v2": "rules_news"}
 OUT_OF_SAMPLE = ("2025-07-01", "2026-11-30")
 
 
@@ -52,21 +54,28 @@ def run(api, root: Path, start: str, end: str, reps: int, log=print):
             continue
         d = h.build_day(day, spy_days, pm_hist)
         trades = backtest.run_day(d)
-        rb = backtest.RandomBenchmark(reps, seed=int(day.replace("-", "")))
-        same = backtest.RandomBenchmark(reps, seed=int(day.replace("-", "")) + 1, same_candidates=True)
-        if d["pool"]:
-            rb.add_day(d, trades)
-        same.add_day(d, trades)
-        f.write_text(json.dumps({"day": day, "universe": d["universe"], "candidates": len(d["cands"]),
-                                 "trades": trades, "rb": [rb.sums, rb.counts], "same": [same.sums, same.counts]}))
+        rec = {"day": day, "universe": d["universe"], "news_failures": d["news_failures"]}
+        for ver, arm in ARMS.items():
+            dd = {**d, "cands": [c for c in d["cands"] if c["arm"] == arm]}
+            tr = [t for t in trades if t["arm"] == arm]
+            seed = int(day.replace("-", "")) + (0 if ver == "v1" else 7)
+            rb = backtest.RandomBenchmark(reps, seed=seed)
+            same = backtest.RandomBenchmark(reps, seed=seed + 1, same_candidates=True)
+            if d["pool"]:
+                rb.add_day(dd, tr)
+            same.add_day(dd, tr)
+            rec[ver] = {"candidates": len(dd["cands"]), "trades": tr, "rb": [rb.sums, rb.counts], "same": [same.sums, same.counts]}
+        f.write_text(json.dumps(rec))
+        trades = rec["v1"]["trades"] + rec["v2"]["trades"]
         el = time.time() - t0
-        log(f"{day}  universe {d['universe']:4d}  candidates {len(d['cands']):2d}  trades {len(trades)}  "
+        log(f"{day}  universe {d['universe']:4d}  v1 {len(rec['v1']['trades'])} trades  v2 {len(rec['v2']['trades'])} trades  "
             f"[{i + 1}/{len(test)}, {el / 60:.0f} min]")
 
 
-def merge(root: Path, start: str, end: str, out_json: Path):
+def merge(root: Path, start: str, end: str, out_json: Path, ver="v1"):
     files = sorted(p for p in (root / "out").glob("*.json") if start <= p.stem <= end)
-    P = [json.loads(p.read_text()) for p in files]
+    raw = [json.loads(p.read_text()) for p in files]
+    P = [{"day": r["day"], "universe": r["universe"], **r[ver]} for r in raw]
     trades = [t for p in P for t in p["trades"]]
     reps = len(P[0]["rb"][0])
 
@@ -84,7 +93,7 @@ def merge(root: Path, start: str, end: str, out_json: Path):
     summ["strategy_return_on_10k_pct"] = round(summ.get("total_net_usd", 0) / 100, 2)
     summ["spy_buy_hold_pct"] = round((last / first - 1) * 100, 2)
     rb, same = means("rb"), means("same")
-    res = {"kind": "full backtest, RULES v1", "first_day": P[0]["day"], "last_day": P[-1]["day"], "days": len(P),
+    res = {"kind": f"full backtest, RULES {ver}", "news_failures": sum(r.get("news_failures", 0) for r in raw), "first_day": P[0]["day"], "last_day": P[-1]["day"], "days": len(P),
            "median_universe": sorted(p["universe"] for p in P)[len(P) // 2],
            "days_with_candidates": sum(1 for p in P if p["candidates"]), "summary": summ,
            "random_entry": {"mean_of_runs_pct": round(sum(rb) / len(rb), 4) if rb else None,
@@ -103,18 +112,22 @@ def main():
     ap.add_argument("--out-of-sample", action="store_true")
     ap.add_argument("--reps", type=int, default=1000)
     ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--version", choices=["v1", "v2"], default="v1")
     a = ap.parse_args()
     if a.out_of_sample:
-        if not committed("results/backtest_insample_v1.md"):
-            raise SystemExit("Refused: commit the in-sample report (results/backtest_insample_v1.md) first.")
+        for v in ("v1", "v2"):
+            if not committed(f"results/backtest_insample_{v}.md"):
+                raise SystemExit(f"Refused: commit the {v} backtest report (results/backtest_insample_{v}.md) first.")
         a.start, a.end, name = *OUT_OF_SAMPLE, "outsample"
+    elif a.merge and a.version == "v2":
+        a.start, a.end, name = *V2_BACKTEST, "insample"
     else:
         if a.end > IN_SAMPLE[1]:
             raise SystemExit("Refused: dates after 2025-06-30 are out-of-sample. Use --out-of-sample.")
         name = "insample"
     root = REPO / "data" / "hist"
     if a.merge:
-        merge(root, a.start, a.end, REPO / "results" / f"backtest_{name}_v1.json")
+        merge(root, a.start, a.end, REPO / "results" / f"backtest_{name}_{a.version}.json", a.version)
     else:
         run(Client(), root, a.start, a.end, a.reps)
         print("Finished. Now run with --merge.")

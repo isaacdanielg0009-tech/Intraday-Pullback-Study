@@ -74,30 +74,32 @@ def run(api: Client, repo: Path, day: str, cache_path: Path, now: datetime) -> P
             f = premarket.features(idx, pmbars.get(idx, []), rows[-1]["c"], day)
             market[idx] = round(f.gap_pct, 2) if f.gap_pct is not None else "n/a"
 
-    cands = thesis.rules_arm(pm, rvol)
+    passing = thesis.rules_arm(pm, rvol, top_n=None)
     human_file = repo / "logs" / "human" / f"{day}.txt"
     picks, problems = thesis.parse_human(human_file.read_text() if human_file.exists() else "", set(syms))
+    humans = []
     for t, d, why in picks:
         p = pm[t]
-        cands.append(thesis.Candidate(t, "human", d, round(p.gap_pct or 0, 2), round(p.dollar_vol),
-                                      round(rvol[t], 2) if rvol[t] else None, reason=why))
+        humans.append(thesis.Candidate(t, "human", d, round(p.gap_pct or 0, 2), round(p.dollar_vol),
+                                       round(rvol[t], 2) if rvol[t] else None, reason=why))
 
     prior_rows = [b for b in daily.get("SPY", []) if b["t"][:10] < day]
     prev_close_utc = utc(prior_rows[-1]["t"][:10], 16, 0) if prior_rows else utc(day, 0, 0)
-    for c in cands:
+    for c in passing + humans:   # v2 needs news for every passing stock, before ranking
         try:
             items = api.news([c.ticker], prev_close_utc, utc(day, 8, 45))
-        except Exception as e:  # news is an input, not a gate
+        except Exception as e:
             problems.append(f"news unavailable for {c.ticker}: {e}")
-            items = []
+            items, c.extra["news_ok"] = [], False
         c.headlines, c.top_headline = len(items), (items[0].get("headline", "") if items else "")
+    cands = passing[:thesis.TOP_N] + thesis.news_arm(passing) + humans
 
     out = repo / "logs" / "thesis"
     out.mkdir(parents=True, exist_ok=True)
     md = thesis.render(day, len(syms), market, cands, problems, now.strftime("%H:%M:%S"))
     (out / f"{day}.md").write_text(md)
     (out / f"{day}.json").write_text(json.dumps({
-        "day": day, "rules_version": "v1", "generated_et": now.isoformat(), "universe": syms,
+        "day": day, "rules_version": "v1+v2", "generated_et": now.isoformat(), "universe": syms,
         "atr14": {s: round(uni[s].atr14, 4) for s in syms},
         "candidates": [asdict(c) for c in cands], "market": market, "problems": problems}, indent=1))
     return out / f"{day}.md"

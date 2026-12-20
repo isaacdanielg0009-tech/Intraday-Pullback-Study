@@ -22,6 +22,7 @@ This is a research project, not a trading service. No real money is traded, no s
 
 ```
 RULES.md            the frozen rules (v1)
+RULES_v2.md         v2: the same rules, news gaps only (frozen before its test data existed)
 docs/background.md  research the study builds on
 CHANGELOG.md        every change to the project, dated
 logs/human/         my own picks for the human arm, one file per day
@@ -55,6 +56,6 @@ On the Mac, `scripts/mac/study_day.command` runs a full day: the thesis at 09:01
 
 ## Status
 
-Rules v1 frozen on 2026-12-19. The full daily pipeline (thesis, signals, exits, options overlay) is built and tested; dry runs start Dec 21.
+Rules v1 and v2 frozen on 2026-12-19. v2 trades only gaps with news, and is judged on 2023–2024, the out-of-sample period and the forward test. The full daily pipeline (thesis, signals, exits, options overlay) is built and tested; dry runs start Dec 21.
 
 Run the tests with `pip install -r requirements.txt && pytest -q`.

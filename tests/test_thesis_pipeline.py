@@ -108,12 +108,22 @@ def test_run_writes_thesis(tmp_path):
     api = FakeAPI()
     p = run(api, tmp_path, DAY, tmp_path / "data" / "pm.json", datetime(2026, 12, 28, 9, 1, tzinfo=ET))
     j = json.loads(p.with_suffix(".json").read_text())
-    assert [(c["ticker"], c["arm"], c["direction"]) for c in j["candidates"]] == [("GAPR", "rules", "long"), ("FLAT", "human", "short")]
+    assert [(c["ticker"], c["arm"], c["direction"]) for c in j["candidates"]] == [
+        ("GAPR", "rules", "long"), ("GAPR", "rules_news", "long"), ("FLAT", "human", "short")]
     assert j["candidates"][0]["gap_pct"] == 5.0 and j["candidates"][0]["headlines"] == 1
     assert j["market"] == {"SPY": 1.0, "QQQ": -1.0}
     md = p.read_text()
-    assert "## Rules arm (1)" in md and "fading the open" in md
+    assert "## Rules arm, v1 (1)" in md and "## News arm, v2 (1)" in md and "fading the open" in md
     # every daily request ends before the test day, so no same-day data enters the universe
     assert all(end <= utc(DAY, 0, 0) for tf, _, end in api.calls if tf == "1Day")
     cache = json.loads((tmp_path / "data" / "pm.json").read_text())
     assert DAY in cache["GAPR"]
+
+
+def test_news_arm_filters_before_ranking():
+    C = thesis.Candidate
+    passing = [C(f"S{i}", "rules", "long", 3, 5e6, 20 - i, headlines=(1 if i % 2 else 0)) for i in range(14)]
+    passing[1].extra["news_ok"] = False          # lookup failed: excluded even if counted
+    v2 = thesis.news_arm(passing)
+    assert [c.ticker for c in v2] == ["S3", "S5", "S7", "S9", "S11", "S13"]
+    assert all(c.arm == "rules_news" for c in v2) and passing[3].arm == "rules"
