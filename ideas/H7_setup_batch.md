@@ -37,3 +37,18 @@ Trades, win rate, mean and median after costs, sum, and the 98.75% bootstrap int
 ## What would count
 
 Pooled mean after costs with the 98.75% interval above zero, a positive median, and beating random direction in at least 98.75% of runs.
+
+## Result (run once, 2026-12-19, after the commit above)
+
+Pooled SPY + QQQ, after costs:
+
+| Setup | Trades | Win rate | Mean | Median | 98.75% CI | Beat random direction |
+|---|---|---|---|---|---|---|
+| S1 ORB + volume | 199 | 38% | +0.02% | −0.21% | −0.08% to +0.13% | 98.2% of runs |
+| S2 Midday continuation | 252 | 45% | −0.03% | −0.03% | −0.06% to +0.01% | 39% |
+| S3 VWAP 2-SD fade | 1,229 | 28% | −0.02% | −0.07% | **−0.03% to −0.01%** | 56% |
+| S4 Failed breakout | 471 | 35% | −0.02% | −0.08% | −0.05% to +0.02% | 70% |
+
+By symbol: S1 SPY +0.007% (105), QQQ +0.037% (94); S4 SPY −0.044%, QQQ +0.012%.
+
+**All four fail.** S3 loses with an interval entirely below zero. S1 comes closest: its breakout direction beat a coin flip in 98.2% of runs (just short of the 98.75% bar), but the typical trade lost 0.21%, and the interval includes zero. With H4 and H4b, opening-range breakouts on these dates have now been looked at three times, so that near miss counts for even less. Batch closed.
