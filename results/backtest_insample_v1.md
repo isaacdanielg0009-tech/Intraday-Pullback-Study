@@ -76,3 +76,7 @@ The proxy (Jan–Jun 2025, a fixed 2026 stock list, no pre-market data) showed �
 - **Out-of-sample:** RULES v1 allows one out-of-sample run. With an in-sample result this clearly negative, running it would very likely confirm the failure; whether to spend it is the author's call, and the choice will be recorded here.
 - **Forward test (Dec 28 – Feb 5):** still runs as planned, because it was pre-registered. It's now a check that the live pipeline matches the backtest, not a test with a realistic chance of reversing it.
 - **v2** (news gaps only) can't be tested on these dates; see [`backtest_insample_v2.md`](backtest_insample_v2.md).
+
+## Out-of-sample decision (2026-12-20)
+
+**v1's out-of-sample run is skipped**, by the author's decision after this report, because the in-sample result is clearly negative (95% by-day interval entirely below zero, worse than random entries). The sealed period (2025-07-01 to 2026-11-30) stays unused by v1 and remains available for v2 (2026-04-01 to 2026-11-30, per Amendment 1) and any future pre-registered version.
