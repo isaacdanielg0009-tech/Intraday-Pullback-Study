@@ -23,7 +23,8 @@ from ips.alpaca_data import Client  # noqa: E402
 from ips.history import History  # noqa: E402
 
 IN_SAMPLE = ("2023-01-03", "2025-06-30")
-V2_BACKTEST = ("2023-01-03", "2024-12-31")   # RULES_v2.md: proxy months excluded
+V2_BACKTEST = ("2023-01-03", "2024-12-31")   # RULES_v2.md: not testable (no news history before 2026-04)
+V2_OUT_OF_SAMPLE = ("2026-04-01", "2026-11-30")   # RULES_v2.md Amendment 1
 ARMS = {"v1": "rules", "v2": "rules_news"}
 OUT_OF_SAMPLE = ("2025-07-01", "2026-11-30")
 
@@ -124,7 +125,7 @@ def main():
         for v in ("v1", "v2"):
             if not committed(f"results/backtest_insample_{v}.md"):
                 raise SystemExit(f"Refused: commit the {v} backtest report (results/backtest_insample_{v}.md) first.")
-        a.start, a.end, name = *OUT_OF_SAMPLE, "outsample"
+        a.start, a.end, name = *(V2_OUT_OF_SAMPLE if (a.merge and a.version == "v2") else OUT_OF_SAMPLE), "outsample"
     elif a.merge and a.version == "v2":
         a.start, a.end, name = *V2_BACKTEST, "insample"
     else:

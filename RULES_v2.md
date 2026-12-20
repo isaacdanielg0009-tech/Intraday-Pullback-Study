@@ -32,3 +32,15 @@ The same bar as v1, applied in full:
 4. holding again on the out-of-sample period, then in the forward test.
 
 v1 and v2 are two versions of one hypothesis, so the write-up reports both, side by side, and notes that two versions were tested.
+
+## Amendment 1 (2026-12-19, 21:50 ET), before any v2 result existed
+
+**What happened:** the first days of the full backtest returned zero headlines for every stock, including MSFT and BABA. The cause is the data source, not the rule: Alpaca's news history only begins in **April 2026**. The author's own news archive confirms it: monthly files for Nov 2024–Mar 2026 are empty, and files from Apr 2026 on are full. No v2 trade or outcome has been computed; with no news, v2 had no candidates at all.
+
+**Change:** v2 cannot be judged on 2023–2024, because the rule depends on data that doesn't exist for those dates. Instead:
+
+- **Backtest:** none. The 2023–2024 v2 run produces no trades and is reported as "not testable with this data source".
+- **Out-of-sample:** only the part of the sealed period with news history, **2026-04-01 to 2026-11-30**, run once, after the v1 in-sample report is committed. This is shorter than planned (about 170 trading days), and the write-up says so.
+- **Forward test:** unchanged, 2026-12-28 to 2027-02-05, alongside v1.
+
+Everything else in v2 is unchanged. v1's pre-registered "news vs. no news" breakdown is also unavailable for its 2023–2025 backtest, for the same reason, and will be reported as such.
