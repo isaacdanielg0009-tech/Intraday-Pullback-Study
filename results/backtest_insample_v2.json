@@ -1,0 +1,47 @@
+{
+ "kind": "full backtest, RULES v2",
+ "news_failures": 0,
+ "first_day": "2023-01-03",
+ "last_day": "2024-12-31",
+ "days": 502,
+ "median_universe": 933,
+ "days_with_candidates": 0,
+ "summary": {
+  "trades": 0,
+  "strategy_return_on_10k_pct": 0.0,
+  "spy_buy_hold_pct": 53.25,
+  "risk_adjusted": {
+   "strategy": {
+    "sharpe": null,
+    "sortino": null,
+    "total_return_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "days": 502
+   },
+   "spy": {
+    "sharpe": 1.73,
+    "sortino": 2.57,
+    "total_return_pct": 53.25,
+    "max_drawdown_pct": -10.29,
+    "days": 502
+   }
+  }
+ },
+ "random_entry": {
+  "mean_of_runs_pct": null,
+  "p_value": null,
+  "runs": 0
+ },
+ "random_time_same_candidates": {
+  "mean_of_runs_pct": null,
+  "p_value": null,
+  "runs": 0
+ },
+ "breakdowns": {
+  "news": {},
+  "gap_size": {},
+  "direction": {},
+  "signal_time": {}
+ },
+ "trades": []
+}
