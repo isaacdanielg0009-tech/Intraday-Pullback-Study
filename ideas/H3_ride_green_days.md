@@ -38,3 +38,14 @@ Return per day invested clearly above SPY's average day, with a bootstrap interv
 | Return per invested day: strategy vs. SPY's average day | 0.094% vs. 0.067% |
 
 **H3 doesn't pass.** It made about half of buy-and-hold while invested a third of the time, slightly better per day invested than SPY's average day. But with 56 trades, a median trade near zero and an interval that includes zero, that difference can't be told apart from luck. Event calendar caveat: GDP/PCE dates were only available from mid-2026, so those days weren't excluded earlier. Idea closed unless tested again on new data.
+
+### Risk-adjusted view (added 2026-12-19, same trades; not a new test)
+
+| | H3 | SPY buy-and-hold |
+|---|---|---|
+| Sharpe (annualized) | 0.99 | 0.95 |
+| Sortino | 1.36 | 1.42 |
+| Total return | +12.0% | +25.3% |
+| Max drawdown | −9.1% | −19.0% |
+
+Per unit of risk, H3 was about the same as holding SPY: half the return with half the worst drop. That's a lower-risk way to be in the market, not an edge.
