@@ -21,7 +21,7 @@ Only the rules arm exists in a backtest. The full backtest, run from Alpaca's hi
 | Win rate | 41.5% |
 | Average win / average loss | +1.52% / −1.15% |
 | **Expectancy per trade** | **−0.04%** |
-| 95% bootstrap CI for expectancy | −0.25% to +0.18% |
+| 95% bootstrap CI for expectancy | −0.25% to +0.18% (by day: −0.30% to +0.23%) |
 | Expectancy at 2× costs | −0.15% |
 | Total, summed per-trade P&L | −$911 (−9.1% of one $10,000 unit) |
 | Maximum drawdown | −$2,594 |
@@ -40,6 +40,7 @@ Only the rules arm exists in a backtest. The full backtest, run from Alpaca's hi
 - **No edge after costs.** Expectancy is slightly negative, and the confidence interval includes zero on both sides. The strategy lost to holding SPY.
 - **The pullback trigger did better than random timing on the same stocks.** Entering the same candidates at random minutes averaged −0.19% a trade; the pullback rule averaged −0.04%. Only 2.3% of random-timing runs did as well. So the trigger may add something, but the candidates themselves drifted *against* the gap direction, which matches published research that plain gaps tend to fade.
 - **Two comparisons were run.** A p-value of 0.023 on one of two tests is weaker evidence than it looks, and this is a survivorship-biased proxy. It is a lead to check in the full backtest, not a finding.
+- **Follow-up ([trigger_check_v1.md](trigger_check_v1.md)):** the p = 0.023 treated trades as independent. Resampling whole days, the advantage over random timing has a 95% interval of −0.02% to +0.36%; the median trade shows no advantage; and the 10 best of 212 trades account for all of it. The lead does not hold up.
 - **Breakdowns are descriptive only.** Gaps over 8% (+0.61%, 40 trades) and signals after 10:30 (+0.24%, 26 trades) look better, but these are small groups, picked from several. Under the frozen rules they can't be used to change v1; any rule built on them would be a v2, tested only on new data.
 - **By month**, results were negative January–March, positive April–May (around the April 2025 tariff selloff and rebound), and flat in June.
 

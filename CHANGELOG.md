@@ -13,3 +13,4 @@
 - Ran the in-sample proxy backtest on local data (results/backtest_proxy_insample_v1.md): −0.04% per trade after costs, CI −0.25% to +0.18%.
 - Added `scripts/mac/add_picks.command` for entering human-arm picks.
 - Added the full in-sample backtest (`research/full_backtest.py`, `src/ips/history.py`) and its Mac runner.
+- Checked the proxy's timing lead (results/trigger_check_v1.md): no look-ahead, but not significant by day, carried by 10 of 212 trades. Added a by-day bootstrap interval to the metrics.

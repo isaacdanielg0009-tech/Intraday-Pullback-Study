@@ -19,6 +19,7 @@ def summary(trades: list[dict], seed=11, resamples=10_000) -> dict:
         peak = max(peak, cum)
         dd = min(dd, cum - peak)
     lo, hi = bootstrap_ci(net, seed, resamples)
+    clo, chi = cluster_ci(trades, seed, resamples)
     return {
         "trades": n,
         "win_rate_pct": round(100 * len(wins) / n, 1),
@@ -26,6 +27,7 @@ def summary(trades: list[dict], seed=11, resamples=10_000) -> dict:
         "avg_loss_pct": round(mean(losses), 3) if losses else None,
         "expectancy_pct": round(mean(net), 4),
         "expectancy_ci95_pct": [round(lo, 4), round(hi, 4)],
+        "expectancy_ci95_by_day_pct": [round(clo, 4), round(chi, 4)],
         "expectancy_2x_costs_pct": round(mean(net2x), 4),
         "total_net_usd": round(sum(t["net_usd"] for t in trades), 2),
         "max_drawdown_usd": round(dd, 2),
@@ -37,6 +39,21 @@ def bootstrap_ci(xs, seed=11, resamples=10_000, alpha=0.05):
     rng = random.Random(seed)
     n = len(xs)
     ms = sorted(sum(rng.choice(xs) for _ in range(n)) / n for _ in range(resamples))
+    return ms[int(alpha / 2 * resamples)], ms[int((1 - alpha / 2) * resamples) - 1]
+
+
+def cluster_ci(trades, seed=11, resamples=10_000, alpha=0.05):
+    """Bootstrap that resamples whole days, since trades on the same day share market moves."""
+    by = {}
+    for t in trades:
+        by.setdefault(t["day"], []).append(t["net_pct"])
+    days = list(by)
+    rng = random.Random(seed)
+    ms = []
+    for _ in range(resamples):
+        xs = [x for d in (rng.choice(days) for _ in days) for x in by[d]]
+        ms.append(sum(xs) / len(xs))
+    ms.sort()
     return ms[int(alpha / 2 * resamples)], ms[int((1 - alpha / 2) * resamples) - 1]
 
 

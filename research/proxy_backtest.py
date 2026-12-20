@@ -39,16 +39,15 @@ def prior(daily, sym, day):
     return rows[-1][3], sum(trs) / len(trs), sum(c * v for _, _, _, c, v in rows[-20:]) / 20
 
 
-def run(data, start, end, reps, part):
-    from ips import backtest, signals
+def iter_days(data, start, end):
+    """Yields backtest day dicts (see ips.backtest) for in-sample dates start..end."""
+    from ips import signals
     assert end <= IN_SAMPLE_END, "out-of-sample dates are sealed"
     daily = load_daily(data)
     all_days = sorted(p.name[:10] for p in (data / "dev/days").glob("*.csv.gz") if p.name[:10] <= end)
     warm = [d for d in all_days if d < start][-20:]
     test = [d for d in all_days if d >= start]
     hist = defaultdict(list)
-    rb, same = backtest.RandomBenchmark(reps, seed=int(start.replace('-', '')) % 10_000), backtest.RandomBenchmark(reps, seed=int(start.replace('-', '')) % 10_000 + 1, same_candidates=True)
-    trades, counted = [], []
     for day in warm + test:
         bars = defaultdict(dict)
         with gzip.open(data / f"dev/days/{day}.csv.gz", "rt") as fh:
@@ -78,12 +77,20 @@ def run(data, start, end, reps, part):
                 cands.append({"ticker": s, "arm": "rules", "direction": "long" if gap > 0 else "short",
                               "gap_pct": round(gap, 2), "pm_rvol": abs(gap), "headlines": None})
         cands.sort(key=lambda c: -c["pm_rvol"])   # proxy ranking: largest gap first (no pre-market volume)
-        d = {"day": day, "cands": cands[:10], "bars": bars, "prof": prof, "atr": atr, "pool": sorted(pool)}
+        yield {"day": day, "cands": cands[:10], "bars": bars, "prof": prof, "atr": atr, "pool": sorted(pool)}, daily
+
+
+def run(data, start, end, reps, part):
+    from ips import backtest
+    seed = int(start.replace('-', '')) % 10_000
+    rb, same = backtest.RandomBenchmark(reps, seed=seed), backtest.RandomBenchmark(reps, seed=seed + 1, same_candidates=True)
+    trades, counted, daily = [], [], None
+    for d, daily in iter_days(data, start, end):
         t = backtest.run_day(d)
         trades += t
         rb.add_day(d, t)
         same.add_day(d, t)
-        counted.append(day)
+        counted.append(d["day"])
     spy = [x for x in daily["SPY"] if x[0] <= counted[-1]]
     spy_prev = [x for x in spy if x[0] < counted[0]][-1][3]
     part.write_text(json.dumps({"spy": [counted[0], spy_prev, counted[-1], spy[-1][3]], "days": counted, "trades": trades, "rb": [rb.sums, rb.counts],
