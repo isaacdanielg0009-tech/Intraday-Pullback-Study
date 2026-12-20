@@ -147,3 +147,21 @@ def test_live_day_logs_signal_before_exit(tmp_path):
     assert trd[0]["reason"] == "target" and trd[0]["opt_qty"] == "4" and float(trd[0]["opt_net_usd"]) > 0
     status = json.loads((tmp_path / "logs" / "signals" / f"{DAY}_status.json").read_text())
     assert status == {"GAPR|rules": "exited"}
+
+
+def test_backtest_day_and_benchmarks():
+    from ips import backtest, metrics
+    bars = {"GAPR": pullback_day(), "FLAT": path_bars([50.0] * 390)}
+    d = {"day": DAY, "cands": [{"ticker": "GAPR", "arm": "rules", "direction": "long", "gap_pct": 3, "pm_rvol": 4}],
+         "bars": bars, "prof": {"GAPR": FLAT_PROF}, "atr": {"GAPR": 2.0, "FLAT": 1.0}, "pool": ["GAPR", "FLAT"]}
+    trades = backtest.run_day(d)
+    assert len(trades) == 1 and trades[0]["reason"] == "target"
+    rb = backtest.RandomBenchmark(reps=50)
+    rb.add_day(d, trades)
+    same = backtest.RandomBenchmark(reps=50, same_candidates=True)
+    same.add_day(d, trades)
+    assert len(rb.means()) == 50 and len(same.means()) == 50
+    s = metrics.summary(trades * 5, resamples=200)
+    assert s["trades"] == 5 and s["win_rate_pct"] == 100 and s["expectancy_2x_costs_pct"] < s["expectancy_pct"]
+    assert metrics.p_value(0.0, [-1, 1, 2, -2]) == 0.5
+    assert set(metrics.standard_breakdowns(trades)) == {"news", "gap_size", "direction", "signal_time"}
