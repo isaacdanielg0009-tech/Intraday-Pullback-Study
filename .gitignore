@@ -1,0 +1,25 @@
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+config.local.json
+*.key
+
+# Personal brokerage data: never commit
+*Accounts_History*
+*Portfolio_Positions*
+fidelity*/
+
+# Raw market data (large, licensed): kept locally
+data/
+*.csv.gz
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
