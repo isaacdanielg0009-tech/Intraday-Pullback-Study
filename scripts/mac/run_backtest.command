@@ -9,7 +9,7 @@ export PYTHONPATH="$PWD/src"
 PY="${PYTHON:-python3}"
 mkdir -p data
 git pull --ff-only -q || echo "!! git pull failed; using the local copy"
-caffeinate -i "$PY" research/full_backtest.py 2>&1 | tee -a data/backtest_console.log
+caffeinate -i "$PY" -u research/full_backtest.py 2>&1 | tee -a data/backtest_console.log
 if [[ ${pipestatus[1]} -eq 0 ]]; then
   "$PY" research/full_backtest.py --merge --version v1 > /dev/null && \
   "$PY" research/full_backtest.py --merge --version v2 > /dev/null && \
