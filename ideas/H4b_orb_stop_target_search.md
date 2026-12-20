@@ -23,3 +23,11 @@ Caveat: the base H4 rule (stop at the range's far end, +0.2% target) has already
 ## What would count (held-out period only)
 
 Mean per trade after costs above zero for both SPY and QQQ, with a 95% bootstrap interval above zero for at least the pooled trades, and a positive median.
+
+## Step 1 result: search period (2024-12-02 to 2025-09-30)
+
+All 36 combinations had a negative average across SPY and QQQ (full table: [`H4b_search_table.json`](H4b_search_table.json)). **0 of 36 positive.** The best, chosen by the rule above:
+
+- **Stop 25% of the opening range's width, target +1.00%**: SPY +0.021%, QQQ −0.023%, average −0.001% per trade (207 and 204 trades).
+
+This choice is committed before the held-out run.

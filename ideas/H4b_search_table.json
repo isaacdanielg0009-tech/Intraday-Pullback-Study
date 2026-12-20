@@ -1,0 +1,338 @@
+{
+ "period": [
+  "2024-12-02",
+  "2025-09-30"
+ ],
+ "combinations": 36,
+ "chosen": {
+  "stop": "25% of range",
+  "target": "1.00%",
+  "avg_mean_pct": -0.0012
+ },
+ "table": {
+  "stop 0.10% | target 0.20%": {
+   "SPY": -0.0096,
+   "QQQ": -0.0244,
+   "avg": -0.017,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.10% | target 0.30%": {
+   "SPY": -0.0068,
+   "QQQ": -0.0302,
+   "avg": -0.0185,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.10% | target 0.50%": {
+   "SPY": 0.0,
+   "QQQ": -0.0308,
+   "avg": -0.0154,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.10% | target 0.75%": {
+   "SPY": 0.0059,
+   "QQQ": -0.0361,
+   "avg": -0.0151,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.10% | target 1.00%": {
+   "SPY": 0.006,
+   "QQQ": -0.0375,
+   "avg": -0.0158,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.10% | target none": {
+   "SPY": -0.0003,
+   "QQQ": -0.0403,
+   "avg": -0.0203,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.15% | target 0.20%": {
+   "SPY": -0.0055,
+   "QQQ": -0.0158,
+   "avg": -0.0106,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.15% | target 0.30%": {
+   "SPY": -0.013,
+   "QQQ": -0.0239,
+   "avg": -0.0185,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.15% | target 0.50%": {
+   "SPY": -0.0033,
+   "QQQ": -0.0235,
+   "avg": -0.0134,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.15% | target 0.75%": {
+   "SPY": -0.0052,
+   "QQQ": -0.0374,
+   "avg": -0.0213,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.15% | target 1.00%": {
+   "SPY": -0.0063,
+   "QQQ": -0.037,
+   "avg": -0.0217,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.15% | target none": {
+   "SPY": -0.0183,
+   "QQQ": -0.0425,
+   "avg": -0.0304,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.20% | target 0.20%": {
+   "SPY": -0.0115,
+   "QQQ": -0.0179,
+   "avg": -0.0147,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.20% | target 0.30%": {
+   "SPY": -0.0175,
+   "QQQ": -0.0322,
+   "avg": -0.0249,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.20% | target 0.50%": {
+   "SPY": -0.0024,
+   "QQQ": -0.0267,
+   "avg": -0.0146,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.20% | target 0.75%": {
+   "SPY": -0.0121,
+   "QQQ": -0.0369,
+   "avg": -0.0245,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.20% | target 1.00%": {
+   "SPY": -0.0142,
+   "QQQ": -0.0306,
+   "avg": -0.0224,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.20% | target none": {
+   "SPY": -0.0226,
+   "QQQ": -0.039,
+   "avg": -0.0308,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.30% | target 0.20%": {
+   "SPY": -0.008,
+   "QQQ": -0.013,
+   "avg": -0.0105,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.30% | target 0.30%": {
+   "SPY": -0.0112,
+   "QQQ": -0.0215,
+   "avg": -0.0163,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.30% | target 0.50%": {
+   "SPY": 0.0046,
+   "QQQ": -0.0223,
+   "avg": -0.0088,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.30% | target 0.75%": {
+   "SPY": -0.0069,
+   "QQQ": -0.0418,
+   "avg": -0.0243,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.30% | target 1.00%": {
+   "SPY": -0.0099,
+   "QQQ": -0.0386,
+   "avg": -0.0242,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 0.30% | target none": {
+   "SPY": -0.0237,
+   "QQQ": -0.0532,
+   "avg": -0.0385,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 25% of range | target 0.20%": {
+   "SPY": -0.0021,
+   "QQQ": -0.0133,
+   "avg": -0.0077,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 25% of range | target 0.30%": {
+   "SPY": 0.0014,
+   "QQQ": -0.0221,
+   "avg": -0.0104,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 25% of range | target 0.50%": {
+   "SPY": 0.0139,
+   "QQQ": -0.0231,
+   "avg": -0.0046,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 25% of range | target 0.75%": {
+   "SPY": 0.0194,
+   "QQQ": -0.0289,
+   "avg": -0.0048,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 25% of range | target 1.00%": {
+   "SPY": 0.0208,
+   "QQQ": -0.0232,
+   "avg": -0.0012,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 25% of range | target none": {
+   "SPY": -0.0002,
+   "QQQ": -0.0405,
+   "avg": -0.0203,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 50% of range | target 0.20%": {
+   "SPY": -0.0182,
+   "QQQ": -0.0172,
+   "avg": -0.0177,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 50% of range | target 0.30%": {
+   "SPY": -0.0185,
+   "QQQ": -0.0353,
+   "avg": -0.0269,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 50% of range | target 0.50%": {
+   "SPY": -0.0078,
+   "QQQ": -0.0317,
+   "avg": -0.0197,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 50% of range | target 0.75%": {
+   "SPY": -0.0181,
+   "QQQ": -0.0528,
+   "avg": -0.0354,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 50% of range | target 1.00%": {
+   "SPY": -0.021,
+   "QQQ": -0.0523,
+   "avg": -0.0366,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  },
+  "stop 50% of range | target none": {
+   "SPY": -0.0407,
+   "QQQ": -0.0789,
+   "avg": -0.0598,
+   "trades": {
+    "SPY": 207,
+    "QQQ": 204
+   }
+  }
+ }
+}
