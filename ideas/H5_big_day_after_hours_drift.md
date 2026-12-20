@@ -25,3 +25,21 @@ SPY 1-minute extended-hours bars from the local pre-market files and daily close
 ## What would count
 
 A negative slope whose 95% bootstrap interval excludes zero, **and** the fade trade's mean after costs above zero with an interval above zero.
+
+## Result (run once, 2026-12-19, after the commit above)
+
+371 days with after-hours data.
+
+| | Value |
+|---|---|
+| Correlation, day move vs. after-hours drift | +0.06 |
+| Slope (after-hours % per 1% day move) | +0.019, 95% CI −0.019 to +0.050 |
+| After-hours drift after +1% days | +0.10% (kept going up) |
+| After-hours drift after −1% days | +0.01% |
+| Overnight (close to next open) correlation | −0.01 |
+| **Fade trade on big days** (82) | **−0.08% mean, 33% wins, 95% CI −0.16% to −0.01%** |
+| Same fade on smaller days (289) | −0.02% mean, CI −0.06% to +0.02% |
+
+**H5 fails, in the opposite direction.** After big days, SPY's after-hours drift went slightly *with* the day, not against it, and fading big days lost money with an interval entirely below zero. The continuation side isn't an edge either: the drift is about the size of the after-hours trading costs. Idea closed.
+
+Micron, same local dates (2024-12-02 to 2026-05-29): close-to-open compounded +271.9%, open-to-close +164.9%. Both positive in this window.
