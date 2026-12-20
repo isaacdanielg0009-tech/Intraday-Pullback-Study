@@ -23,3 +23,18 @@ SPY daily bars, 2024-12-02 to 2026-05-29 (the local development copy; the event 
 ## What would count
 
 Return per day invested clearly above SPY's average day, with a bootstrap interval on the per-trade mean above zero.
+
+## Result (run once, 2026-12-19, after the commit above)
+
+| | Value |
+|---|---|
+| Trades | 56 (average hold 2.2 days; invested 33% of days) |
+| Mean trade / median trade | +0.21% / +0.01% |
+| Win rate | 50% |
+| 95% CI, mean trade | −0.17% to +0.66% |
+| Strategy total | +12.0% |
+| SPY buy-and-hold | +25.3% |
+| SPY exposure-matched (same number of days invested) | +8.4% |
+| Return per invested day: strategy vs. SPY's average day | 0.094% vs. 0.067% |
+
+**H3 doesn't pass.** It made about half of buy-and-hold while invested a third of the time, slightly better per day invested than SPY's average day. But with 56 trades, a median trade near zero and an interval that includes zero, that difference can't be told apart from luck. Event calendar caveat: GDP/PCE dates were only available from mid-2026, so those days weren't excluded earlier. Idea closed unless tested again on new data.
