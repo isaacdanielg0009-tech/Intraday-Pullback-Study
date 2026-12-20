@@ -3,3 +3,8 @@
 ## 2026-12-19
 - Created the repository with a draft of `RULES.md` v1, the README and `.gitignore`.
 - Rules are a draft until the `Freeze RULES v1` commit, planned for 2026-12-27.
+- Added "leg first" to the entry rule (a move of at least 0.25 × ATR away from VWAP before the pullback touch), after a blind count showed the draft rule mostly fired at 10:00 on stocks already sitting at VWAP. Chosen on trade count only; no outcomes were computed. See `results/feasibility_v1.md`.
+- Moved the 9:00 thesis window to 04:00–08:44 to match the free data plan's 15-minute delay.
+- Added RULES section 10 (options overlay, secondary) and section 11 (pre-registered breakdowns).
+- Added `docs/background.md` and credited Quant-Me Model 1.3.1 as prior work.
+- Added the universe filter, pre-market features and 9:00 thesis writer (`src/ips/`), with tests.

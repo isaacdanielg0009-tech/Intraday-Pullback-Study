@@ -12,15 +12,25 @@ This is a research project, not a trading service. No real money is traded, no s
 - **Real benchmarks.** Results are compared with holding SPY, and with random entries in the same window using the same exits. The random comparison shows whether the thesis adds anything beyond the time of day.
 - **Statistics.** A bootstrap confidence interval for expectancy per trade, and a permutation p-value against random entries.
 
+## Background and prior work
+
+- [`docs/background.md`](docs/background.md) summarizes the research this study builds on: why plain gaps tend to fade, why news-driven moves tend to continue, and what options really cost to trade.
+- [`results/feasibility_v1.md`](results/feasibility_v1.md) is a blind check, done before the freeze, that the rules produce enough trades. It counted signals only and looked at no outcomes.
+- This study follows my earlier project, [Quant-Me Model 1.3.1](https://github.com/isaacdanielg0009-tech/Quant-Me) (Aug 2026). That model ranked Nasdaq-100 stocks at fixed morning checkpoints. Its validation found the earliest checkpoints (9:35–9:40) strongest, 10:00 weak, and the extra context features unhelpful, and it flagged incomplete free data. This study keeps its look-ahead safeguards (no data after the cutoff time can enter a decision) and its option-liquidity check, but changes three things: a rule-based universe that includes delisted stocks instead of today's Nasdaq-100 list, consolidated market data instead of Yahoo, and one pre-registered hypothesis instead of a ranking model.
+
 ## Layout
 
 ```
 RULES.md            the frozen rules (v1)
+docs/background.md  research the study builds on
 CHANGELOG.md        every change to the project, dated
+logs/human/         my own picks for the human arm, one file per day
 logs/thesis/        9:00 thesis files, one per trading day
 logs/signals/       10:00–10:45 signals, one file per day
 logs/trades/        simulated entries and exits, one file per day
-src/                scanner, signal engine, backtest and metrics (added Dec 20–27)
+src/ips/            universe filter and 9:00 thesis writer (signal engine, backtest and metrics to come)
+research/           the blind feasibility check
+tests/              automated tests
 results/            backtest and forward-test reports
 ```
 
@@ -35,4 +45,6 @@ results/            backtest and forward-test reports
 
 ## Status
 
-Rules drafted. Not yet frozen.
+Rules drafted, not yet frozen. The universe filter and 9:00 thesis writer are built and tested; the signal engine is next.
+
+Run the tests with `pip install -r requirements.txt && pytest -q`.

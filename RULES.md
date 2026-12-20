@@ -29,9 +29,11 @@ For the historical backtest, the same filter is applied on each historical date,
 
 Written to `logs/thesis/YYYY-MM-DD.md` and committed to GitHub before 09:30. The commit time proves it was written before the open.
 
-### Inputs (all measured from 04:00 to 08:59)
+### Inputs (all measured from 04:00 to 08:44)
 
-- **Gap %:** last pre-market trade at or before 08:59, compared with the prior close.
+The free Alpaca plan delays consolidated data by 15 minutes, so at 09:00 the latest complete pre-market data ends at 08:44. The thesis runs at 09:01 using 15-minute bars from 04:00 to 08:44.
+
+- **Gap %:** close of the 08:30–08:44 bar, compared with the prior close.
 - **Pre-market dollar volume.**
 - **Pre-market relative volume:** today's pre-market dollar volume ÷ its 20-day average for the same window.
 - **Headline count** since the prior 16:00 (Benzinga feed via Alpaca), plus the top headline.
@@ -73,14 +75,15 @@ Evaluated on completed 1-minute bars, using consolidated (SIP) data. VWAP is the
 
 A signal fires on the first bar closing between 10:00 and 10:44 where all of these hold:
 
-1. **Pullback touch:** the bar's low is at or below VWAP + 0.10 × ATR.
-2. **Holds the side:** the bar closes above VWAP.
-3. **Not broken:** no 1-minute bar since 09:30 has closed more than 0.50 × ATR below VWAP.
-4. **Still active:** cumulative volume since 09:30 is at least 1.5× its 20-day average for the same time of day.
+1. **Leg first:** on an earlier bar since 09:30, the stock closed at least 0.25 × ATR above VWAP. Without a move away first, there is no pullback.
+2. **Pullback touch:** the bar's low is at or below VWAP + 0.10 × ATR.
+3. **Holds the side:** the bar closes above VWAP.
+4. **Not broken:** no 1-minute bar since 09:30 has closed more than 0.50 × ATR below VWAP.
+5. **Still active:** cumulative volume since 09:30 is at least 1.5× its 20-day average for the same time of day.
 
 ### Short candidate
 
-The exact mirror: the bar's high is at or above VWAP − 0.10 × ATR, the bar closes below VWAP, and no bar has closed more than 0.50 × ATR above VWAP.
+The exact mirror: an earlier bar closed at least 0.25 × ATR below VWAP, the bar's high is at or above VWAP − 0.10 × ATR, the bar closes below VWAP, and no bar has closed more than 0.50 × ATR above VWAP.
 
 ### Limits
 
@@ -155,3 +158,26 @@ Reported for the backtest (in-sample and out-of-sample separately) and the forwa
 ### Reading the results
 
 Every result is reported, including losing weeks, with the trade count next to every win rate. With fewer than about 100 trades, the confidence interval will be wide, and the write-up says so.
+
+## 10. Options overlay (secondary)
+
+A second report on the same signals. It never changes which signals are taken, and the stock results above remain the primary test.
+
+For each signal, the overlay simulates the contract a small options trader would buy:
+
+- **Contract:** a call for a long signal, a put for a short signal. The strike is the nearest one within 1% of the entry price, with the nearest expiry that is at least 1 trading day away.
+- **Liquidity check:** skipped, and logged as `skipped: illiquid`, if the contract's bid/ask spread is over 10% of its midpoint, or its bid is under $0.10.
+- **Size:** a fixed $700 of premium per signal, in whole contracts. If one contract costs more than $700, the signal is logged as `skipped: too expensive`.
+- **Fills:** buy at the ask and sell at the bid, from the first quote after the stock entry and the stock exit. The exit uses the same time as the stock trade's exit. Each contract pays $0.65 per side.
+- **Report:** the same metrics as the stock test, plus the skip counts.
+
+Data: the forward test uses Alpaca's indicative option quotes, which are less precise than consolidated quotes, and the write-up says so. The historical overlay runs only after licensed historical option quotes (ThetaData) are in place. Until then, no historical options results are reported.
+
+## 11. Pre-registered breakdowns
+
+These splits are named now so they can't be chosen after seeing results. They are descriptive, not separate hypotheses, and are reported with their trade counts.
+
+- **News:** candidates with at least one headline since the prior close vs. none. Research finds that news-driven price moves tend to continue while moves without news tend to reverse.
+- **Gap size:** 2–4%, 4–8% and over 8%.
+- **Direction:** long vs. short.
+- **Signal time:** 10:00–10:14, 10:15–10:29 and 10:30–10:44.
