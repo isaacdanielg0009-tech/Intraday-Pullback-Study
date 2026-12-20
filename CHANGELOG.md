@@ -9,3 +9,4 @@
 - Added `docs/background.md` and credited Quant-Me Model 1.3.1 as prior work.
 - Added the universe filter, pre-market features and 9:00 thesis writer (`src/ips/`), with tests.
 - Added the signal engine, exit logic, options overlay and Mac schedule. Logs dated before 2026-12-28 are pipeline tests.
+- **Froze RULES v1** (moved up from Dec 27), before any trade outcome was computed.

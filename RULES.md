@@ -1,6 +1,6 @@
 # RULES.md — Intraday Pullback Study, v1
 
-**Status: DRAFT.** These rules become frozen with the commit titled `Freeze RULES v1`, planned for Dec 27, 2026. After that commit, nothing in this file changes until the forward test ends after the Feb 5, 2027 session. Any change starts a separately labeled v2 with its own trade count, and both versions are reported.
+**Status: FROZEN on 2026-12-19** with the commit titled `Freeze RULES v1`, before any backtest computed a trade outcome. (The plan said Dec 27; the freeze was moved earlier so the in-sample backtest could start during winter break.) Nothing in this file changes until the forward test ends after the Feb 5, 2027 session. Any change starts a separately labeled v2 with its own trade count, and both versions are reported.
 
 This is a paper-trading research project. No real money is traded, and no signals are shared or sold.
 

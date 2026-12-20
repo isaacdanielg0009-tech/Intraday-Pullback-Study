@@ -50,6 +50,6 @@ On the Mac, `scripts/mac/study_day.command` runs a full day: the thesis at 09:01
 
 ## Status
 
-Rules drafted, not yet frozen. The full daily pipeline (thesis, signals, exits, options overlay) is built and tested; dry runs start Dec 21.
+Rules v1 frozen on 2026-12-19. The full daily pipeline (thesis, signals, exits, options overlay) is built and tested; dry runs start Dec 21.
 
 Run the tests with `pip install -r requirements.txt && pytest -q`.
