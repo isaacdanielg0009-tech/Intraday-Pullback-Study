@@ -1,0 +1,25 @@
+# Idea H4b: H4 with a searched stop and target, then one held-out test
+
+Written and committed **before** any search, on 2026-12-19.
+
+## Same as H4
+
+SPY and QQQ; 30-minute opening range; the first 15-minute candle from 10:00 that closes outside it sets the direction; entry at the next 1-minute open; one trade per symbol per day; exit by 15:59 at the latest; 1 bp slippage each side; stop assumed first if both touch in one minute.
+
+## What's searched
+
+- **Stop** (distance from entry): 0.10%, 0.15%, 0.20%, 0.30%, or 25% or 50% of the opening range's width.
+- **Target** (distance from entry): 0.20%, 0.30%, 0.50%, 0.75%, 1.00%, or none (hold to 15:59).
+- 6 × 6 = **36 combinations**, one set of values used for both symbols.
+
+## Procedure
+
+1. **Search period:** 2024-12-02 to 2025-09-30. Pick the combination with the highest average per-trade result across SPY and QQQ (each needs at least 100 trades).
+2. Commit the chosen combination and the full search table **before** step 3.
+3. **Held-out period:** 2025-10-01 to 2026-05-29. Run the chosen combination once.
+
+Caveat: the base H4 rule (stop at the range's far end, +0.2% target) has already been run on these dates. The held-out months are unseen for every new stop/target combination, but not for the entry signal itself.
+
+## What would count (held-out period only)
+
+Mean per trade after costs above zero for both SPY and QQQ, with a 95% bootstrap interval above zero for at least the pooled trades, and a positive median.
