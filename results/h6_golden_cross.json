@@ -1,0 +1,44 @@
+{
+ "dates": [
+  "2023-01-03",
+  "2025-06-30"
+ ],
+ "signals": 1656,
+ "symbols_scanned": 1739,
+ "a_open_to_close": {
+  "trades": 1656,
+  "mean_pct": -0.15,
+  "median_pct": -0.1,
+  "win_rate_pct": 46.7,
+  "ci95_by_signal_day": [
+   -0.306,
+   0.012
+  ],
+  "random_days_mean_pct": -0.105,
+  "beat_random_share_of_runs": 0.272
+ },
+ "b_5_sessions": {
+  "trades": 1656,
+  "mean_pct": -0.128,
+  "median_pct": -0.064,
+  "win_rate_pct": 48.7,
+  "ci95_by_signal_day": [
+   -0.512,
+   0.253
+  ],
+  "random_days_mean_pct": -0.087,
+  "beat_random_share_of_runs": 0.4
+ },
+ "c_20_sessions": {
+  "trades": 1656,
+  "mean_pct": -0.71,
+  "median_pct": -0.629,
+  "win_rate_pct": 47.0,
+  "ci95_by_signal_day": [
+   -1.356,
+   -0.036
+  ],
+  "random_days_mean_pct": 0.032,
+  "beat_random_share_of_runs": 0.002
+ }
+}
