@@ -1,0 +1,30 @@
+{
+ "dates": [
+  "2016-01-05",
+  "2025-06-30"
+ ],
+ "months": 113,
+ "window_days": 452,
+ "other_days": 1933,
+ "window_avg_daily_pct": 0.0593,
+ "other_avg_daily_pct": 0.06,
+ "difference_pct": -0.0007,
+ "difference_ci95_by_month": [
+  -0.102,
+  0.1055
+ ],
+ "strategy": {
+  "sharpe": 0.34,
+  "sortino": 0.48,
+  "total_return_pct": 24.37,
+  "max_drawdown_pct": -9.99,
+  "days": 2385
+ },
+ "spy_buy_hold": {
+  "sharpe": 0.84,
+  "sortino": 1.17,
+  "total_return_pct": 257.14,
+  "max_drawdown_pct": -33.8,
+  "days": 2385
+ }
+}
