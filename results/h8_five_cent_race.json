@@ -1,0 +1,63 @@
+{
+ "dates": [
+  "2026-01-02",
+  "2026-05-29"
+ ],
+ "days": 102,
+ "E0": {
+  "win": 518,
+  "loss": 502,
+  "unresolved": 0,
+  "no_data": 0,
+  "resolved": 1020,
+  "win_rate_pct": 50.8,
+  "ci98_33_pct": [
+   47.0,
+   54.5
+  ],
+  "predictable": false,
+  "tradeable_5c_scalp": false
+ },
+ "E1": {
+  "win": 363,
+  "loss": 352,
+  "unresolved": 0,
+  "no_data": 0,
+  "resolved": 715,
+  "win_rate_pct": 50.8,
+  "ci98_33_pct": [
+   46.3,
+   55.2
+  ],
+  "predictable": false,
+  "tradeable_5c_scalp": false
+ },
+ "E2": {
+  "win": 112,
+  "loss": 124,
+  "unresolved": 0,
+  "no_data": 0,
+  "resolved": 236,
+  "win_rate_pct": 47.5,
+  "ci98_33_pct": [
+   39.8,
+   55.2
+  ],
+  "predictable": false,
+  "tradeable_5c_scalp": false
+ },
+ "E3": {
+  "win": 11,
+  "loss": 22,
+  "unresolved": 0,
+  "no_data": 0,
+  "resolved": 33,
+  "win_rate_pct": 33.3,
+  "ci98_33_pct": [
+   17.5,
+   54.1
+  ],
+  "predictable": false,
+  "tradeable_5c_scalp": false
+ }
+}
