@@ -105,7 +105,7 @@ class History:
         """{sym: (gap_basis_close or None, dollar volume)} for 04:00-08:44, cached per day."""
         p = self.root / "pm" / f"{day}.json.gz"
         if not p.exists():
-            rows = self.api.bars(syms, "15Min", utc(day, 4, 0), utc(day, 8, 45))
+            rows = self.api.bars(syms, "15Min", utc(day, 4, 0), utc(day, 8, 44))   # Alpaca's end is inclusive: stop before the 08:45 bar
             out = {}
             for s, bs in rows.items():
                 f = premarket.features(s, bs, 1.0, day, strict=False)

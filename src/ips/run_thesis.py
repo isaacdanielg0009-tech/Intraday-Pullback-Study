@@ -50,7 +50,7 @@ def run(api: Client, repo: Path, day: str, cache_path: Path, now: datetime) -> P
     uni = universe.build(assets, daily, day)
     syms = sorted(uni)
 
-    pmbars = api.bars(syms + ["SPY", "QQQ"], "15Min", utc(day, 4, 0), utc(day, 8, 45))
+    pmbars = api.bars(syms + ["SPY", "QQQ"], "15Min", utc(day, 4, 0), utc(day, 8, 44))   # Alpaca's end is inclusive: stop before the 08:45 bar
     pm = {s: premarket.features(s, pmbars.get(s, []), uni[s].prior_close, day) for s in syms}
 
     cache = load_cache(cache_path)

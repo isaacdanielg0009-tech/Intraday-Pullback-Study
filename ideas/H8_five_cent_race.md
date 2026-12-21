@@ -33,3 +33,9 @@ Three event types are tested, so each uses a **98.33%** confidence interval (Bon
 
 - **Predictable:** the lower bound is above 50%.
 - **Tradeable as a 5¢ option scalp:** the lower bound is at or above **66.5%**.
+
+## Result (run 2026-12-20, written up 2026-12-21): fails
+102 days, 2026-01-02 to 2026-05-29. The "up 5 cents first" share was a coin flip for every event:
+- E0 (any bar): 50.8% of 1,020 races, 98.33% CI 47.0% to 54.5%.
+- E1: 50.8% of 715, CI 46.3% to 55.2%. E2: 47.5% of 236, CI 39.8% to 55.2%. E3: 33.3% of 33, CI 17.5% to 54.1%.
+None clears the break-even bar, so a 5-cent scalp is not tradeable on this evidence. Full numbers: `results/h8_five_cent_race.json`.

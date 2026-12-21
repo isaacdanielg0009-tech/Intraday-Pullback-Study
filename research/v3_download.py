@@ -111,10 +111,13 @@ def earnings(syms, log=print):
     ses = requests.Session()
     ses.headers.update({"User-Agent": SEC_UA, "Accept-Encoding": "gzip, deflate"})
 
+    status = {}
+
     def get(url):
         for k in range(4):
             time.sleep(0.15)                      # SEC asks for at most 10 requests a second
             r = ses.get(url, timeout=30)
+            status["last"] = r.status_code
             if r.status_code == 200:
                 return r.json()
             if r.status_code in (403, 429, 500, 502, 503):
@@ -124,6 +127,9 @@ def earnings(syms, log=print):
         return None
 
     tick = get("https://www.sec.gov/files/company_tickers.json") or {}
+    if not tick:
+        # Don't cache an empty result: the 2026-12-20 run did, and every stock came back with no earnings dates.
+        raise RuntimeError(f"SEC ticker map unavailable (HTTP {status.get('last')}); earnings dates not fetched")
     cik = {v["ticker"].upper().replace("-", "."): int(v["cik_str"]) for v in tick.values()}
     out, unmatched = {}, []
     for n, s in enumerate(syms):
@@ -151,6 +157,8 @@ def earnings(syms, log=print):
         out[s] = sorted(set(dates))
         if n % 100 == 0:
             log(f"  earnings: {n}/{len(syms)} symbols")
+    if not out:
+        raise RuntimeError(f"no earnings dates for any symbol (last SEC HTTP {status.get('last')}); not caching")
     p.write_text(json.dumps({"_unmatched": unmatched, **out}))
     return json.loads(p.read_text())
 

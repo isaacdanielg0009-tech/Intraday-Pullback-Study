@@ -21,3 +21,10 @@ Signals from 2023-01-03 to 2025-06-30. Dates after 2025-06-30 stay sealed.
 ## What would count
 
 For a holding period to count: mean after costs above zero, beating random-day entries in at least 95% of runs, with a positive median. Three holding periods are tested, so the result must hold for the one named before testing: **(c), 20 sessions.**
+
+## Result (run 2026-12-20, written up 2026-12-21): fails
+1,656 golden-cross signals across 1,739 stocks, 2023-01-03 to 2025-06-30. No holding period beat random days:
+- Same day (open to close): mean −0.15%, 95% CI −0.31% to +0.01%; random days −0.11%.
+- 5 sessions: mean −0.13%, CI −0.51% to +0.25%; random days −0.09%.
+- 20 sessions: mean −0.71%, CI −1.36% to −0.04%; random days +0.03%. Beat random in 0.2% of runs, so after a golden cross these stocks did *worse* than usual over the next month.
+Full numbers: `results/h6_golden_cross.json`.
