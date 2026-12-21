@@ -23,3 +23,4 @@
 - Full in-sample backtest finished: v1 fails (−0.158% a trade, by-day CI −0.238% to −0.073%, 1,627 trades). v2 not testable on 2023–2024. Reports committed.
 - Added H6 (golden cross) runner; `scripts/mac/run_h6_h8.command` runs H6 then H8.
 - Decision: skip v1's out-of-sample run (in-sample clearly negative); recorded in results/backtest_insample_v1.md.
+- **Froze RULES v3** (numbers-only cross-sectional model, base + event/calendar groups), before downloading its 2015–2025 data.

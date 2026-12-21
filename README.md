@@ -23,6 +23,7 @@ This is a research project, not a trading service. No real money is traded, no s
 ```
 RULES.md            the frozen rules (v1)
 RULES_v2.md         v2: the same rules, news gaps only (frozen before its test data existed)
+RULES_v3.md         v3: a numbers-only daily ranking model, with an event and calendar group (frozen before its data existed)
 docs/background.md  research the study builds on
 CHANGELOG.md        every change to the project, dated
 logs/human/         my own picks for the human arm, one file per day
