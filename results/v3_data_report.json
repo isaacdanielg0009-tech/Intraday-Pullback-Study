@@ -1,0 +1,16 @@
+{
+ "window": [
+  "2015-01-02",
+  "2025-06-30"
+ ],
+ "symbols_kept": 3337,
+ "spy_days": 2386,
+ "dividends": {
+  "symbols_with_any": 1541,
+  "batch_errors": 0
+ },
+ "earnings": {
+  "symbols_with_any": 0,
+  "unmatched_to_sec": 3337
+ }
+}
