@@ -48,13 +48,13 @@ class Client:
     def assets(self, status="active"):
         return self.get(ASSETS_URL, {"status": status, "asset_class": "us_equity"})
 
-    def bars(self, symbols, timeframe, start, end, feed="sip", chunk=200):
+    def bars(self, symbols, timeframe, start, end, feed="sip", chunk=200, adjustment="split"):
         """Multi-symbol bars, all pages. Returns {symbol: [bar, ...]} in time order."""
         out = {}
         symbols = list(symbols)
         for i in range(0, len(symbols), chunk):
             params = {"symbols": ",".join(symbols[i:i + chunk]), "timeframe": timeframe, "start": start,
-                      "end": end, "feed": feed, "adjustment": "split", "limit": 10000}
+                      "end": end, "feed": feed, "adjustment": adjustment, "limit": 10000}
             while True:
                 j = self.get(f"{DATA_URL}/v2/stocks/bars", params)
                 for sym, rows in (j.get("bars") or {}).items():
@@ -97,3 +97,17 @@ class Client:
     def option_quote(self, contract, feed="indicative"):
         j = self.get(f"{DATA_URL}/v1beta1/options/snapshots", {"symbols": contract, "feed": feed})
         return ((j.get("snapshots") or {}).get(contract) or {}).get("latestQuote") or {}
+
+    def cash_dividends(self, symbols, start, end):
+        """{symbol: [ex_date, ...]} from Alpaca's corporate-actions history, all pages."""
+        out = {}
+        params = {"symbols": ",".join(symbols), "types": "cash_dividend", "start": start, "end": end, "limit": 1000}
+        while True:
+            j = self.get(f"{DATA_URL}/v1/corporate-actions", params)
+            for d in ((j.get("corporate_actions") or {}).get("cash_dividends") or []):
+                if d.get("ex_date"):
+                    out.setdefault(d["symbol"], []).append(d["ex_date"])
+            tok = j.get("next_page_token")
+            if not tok:
+                return out
+            params = {**params, "page_token": tok}

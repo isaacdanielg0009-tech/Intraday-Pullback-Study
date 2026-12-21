@@ -24,3 +24,4 @@
 - Added H6 (golden cross) runner; `scripts/mac/run_h6_h8.command` runs H6 then H8.
 - Decision: skip v1's out-of-sample run (in-sample clearly negative); recorded in results/backtest_insample_v1.md.
 - **Froze RULES v3** (numbers-only cross-sectional model, base + event/calendar groups), before downloading its 2015–2025 data.
+- Added the v3 data downloader (dividend-adjusted daily bars 2015–2025, dividends, SEC earnings dates), the H9 test, and `scripts/mac/run_tonight.command` (H6, H8, v3 download, H9).
