@@ -1,3 +1,4 @@
 logged_et,ticker,arm,direction,entry_et,raw_entry,entry,target,stop,exit_et,raw_exit,exit,reason,gross_pct,net_pct,net_usd,opt_contract,opt_qty,opt_entry_ask,opt_entry_quote_time,opt_exit_bid,opt_exit_quote_time,opt_net_usd,opt_net_pct,opt_skip
 10:40:28,GILD,rules,long,2026-12-22 10:02,161.78,161.8609,163.8448,160.6705,2026-12-22 10:23,160.67055,160.5902,stop,-0.6858,-0.785,-78.5,GILD261224C00162500,,,,,,,,illiquid
 10:40:28,GILD,rules_news,long,2026-12-22 10:02,161.78,161.8609,163.8448,160.6705,2026-12-22 10:23,160.67055,160.5902,stop,-0.6858,-0.785,-78.5,GILD261224C00162500,,,,,,,,illiquid
+11:02:08,AGLT,rules,short,2026-12-22 10:18,15.595,15.5872,14.8822,16.0102,2026-12-22 10:45,16.010202500000002,16.0182,stop,-2.6624,-2.7751,-277.51,,,,,,,,,no contract
