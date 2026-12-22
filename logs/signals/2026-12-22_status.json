@@ -1,0 +1,16 @@
+{
+ "AGLT|rules": "exited",
+ "AMRZ|rules": "no_signal",
+ "AMRZ|rules_news": "no_signal",
+ "FLEX|rules": "no_signal",
+ "GILD|rules": "exited",
+ "GILD|rules_news": "exited",
+ "LEGN|rules": "exited",
+ "LRCX|rules_news": "no_signal",
+ "MCHP|rules": "no_signal",
+ "MCHP|rules_news": "no_signal",
+ "MP|rules": "exited",
+ "MPWR|rules": "no_signal",
+ "QCOM|rules": "no_signal",
+ "VICR|rules": "no_signal"
+}
