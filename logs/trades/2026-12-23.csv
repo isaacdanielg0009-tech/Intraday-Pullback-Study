@@ -1,0 +1,2 @@
+logged_et,ticker,arm,direction,entry_et,raw_entry,entry,target,stop,exit_et,raw_exit,exit,reason,gross_pct,net_pct,net_usd,opt_contract,opt_qty,opt_entry_ask,opt_entry_quote_time,opt_exit_bid,opt_exit_quote_time,opt_net_usd,opt_net_pct,opt_skip
+10:38:21,MP,rules,long,2026-12-23 10:06,43.655,43.6768,45.107,42.8187,2026-12-23 10:21,42.818737500000005,42.7973,stop,-1.9156,-2.0137,-201.37,MP261224C00043500,,,,,,,,illiquid
