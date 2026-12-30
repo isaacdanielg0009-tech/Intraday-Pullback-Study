@@ -1,0 +1,2 @@
+logged_et,ticker,arm,direction,entry_et,raw_entry,entry,target,stop,exit_et,raw_exit,exit,reason,gross_pct,net_pct,net_usd,opt_contract,opt_qty,opt_entry_ask,opt_entry_quote_time,opt_exit_bid,opt_exit_quote_time,opt_net_usd,opt_net_pct,opt_skip
+10:23:00,OKTA,rules,long,2026-12-30 10:01,260.47,260.6002,266.095,257.3034,2026-12-30 10:06,257.303355,257.1747,stop,-1.2157,-1.3145,-131.45,OKTA261231C00260000,,,,,,,,illiquid
