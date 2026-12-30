@@ -1,0 +1,4 @@
+logged_et,ticker,arm,direction,signal_bar_et,vwap,atr14,pm_rvol,gap_pct,headlines,rule
+10:17:21,TENB,rules,long,2026-12-30 10:00,62.2343,2.8531,5.94,3.34,0,v1-pullback
+10:17:21,OKTA,rules,long,2026-12-30 10:00,257.9518,10.9896,4.57,3.71,0,v1-pullback
+10:17:21,BB,rules,long,2026-12-30 10:00,13.9681,0.6839,4.16,5.44,0,v1-pullback
