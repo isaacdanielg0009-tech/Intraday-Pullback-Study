@@ -1,0 +1,12 @@
+{
+ "ABT|rules": "no_signal",
+ "AKAM|rules": "exited",
+ "BB|rules": "exited",
+ "FTNT|rules": "no_signal",
+ "NRG|rules": "broken",
+ "NTSK|rules": "no_signal",
+ "OKTA|rules": "exited",
+ "S|rules": "exited",
+ "SHAZ|rules": "no_signal",
+ "TENB|rules": "exited"
+}
