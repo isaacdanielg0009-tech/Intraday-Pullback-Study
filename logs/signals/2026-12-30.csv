@@ -3,3 +3,4 @@ logged_et,ticker,arm,direction,signal_bar_et,vwap,atr14,pm_rvol,gap_pct,headline
 10:17:21,OKTA,rules,long,2026-12-30 10:00,257.9518,10.9896,4.57,3.71,0,v1-pullback
 10:17:21,BB,rules,long,2026-12-30 10:00,13.9681,0.6839,4.16,5.44,0,v1-pullback
 10:21:25,AKAM,rules,long,2026-12-30 10:04,128.0495,4.557,4.38,3.28,0,v1-pullback
+10:22:27,S,rules,long,2026-12-30 10:05,39.1786,1.5345,3.48,3.2,0,v1-pullback
