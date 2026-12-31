@@ -1,0 +1,2 @@
+logged_et,ticker,arm,direction,entry_et,raw_entry,entry,target,stop,exit_et,raw_exit,exit,reason,gross_pct,net_pct,net_usd,opt_contract,opt_qty,opt_entry_ask,opt_entry_quote_time,opt_exit_bid,opt_exit_quote_time,opt_net_usd,opt_net_pct,opt_skip
+11:02:18,RBRK,rules,long,2026-12-31 10:02,168.26,168.3441,172.3169,165.9605,2026-12-31 10:45,165.96048,165.8775,stop,-1.3666,-1.4652,-146.52,RBRK270108C00167500,,,,,,,,illiquid
