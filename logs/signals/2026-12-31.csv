@@ -1,0 +1,5 @@
+logged_et,ticker,arm,direction,signal_bar_et,vwap,atr14,pm_rvol,gap_pct,headlines,rule
+10:18:06,FCX,rules,long,2026-12-31 10:01,56.6952,1.5963,38.29,10.07,1,v1-pullback
+10:18:06,FCX,rules_news,long,2026-12-31 10:01,56.6952,1.5963,38.29,10.07,1,v2-news
+10:18:06,HBM,rules,long,2026-12-31 10:01,20.2331,0.6724,28.17,10.04,0,v1-pullback
+10:18:06,RBRK,rules,long,2026-12-31 10:01,167.8066,7.9455,12.09,3.74,0,v1-pullback
