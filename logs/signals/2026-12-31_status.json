@@ -1,0 +1,12 @@
+{
+ "FCX|rules": "exited",
+ "FCX|rules_news": "exited",
+ "HBM|rules": "exited",
+ "HL|rules": "no_signal",
+ "RBRK|rules": "exited",
+ "RIO|rules": "no_signal",
+ "SCCO|rules": "broken",
+ "SCCO|rules_news": "broken",
+ "UAL|rules": "no_signal",
+ "UAL|rules_news": "no_signal"
+}
