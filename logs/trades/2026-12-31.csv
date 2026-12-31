@@ -1,2 +1,4 @@
 logged_et,ticker,arm,direction,entry_et,raw_entry,entry,target,stop,exit_et,raw_exit,exit,reason,gross_pct,net_pct,net_usd,opt_contract,opt_qty,opt_entry_ask,opt_entry_quote_time,opt_exit_bid,opt_exit_quote_time,opt_net_usd,opt_net_pct,opt_skip
 11:02:18,RBRK,rules,long,2026-12-31 10:02,168.26,168.3441,172.3169,165.9605,2026-12-31 10:45,165.96048,165.8775,stop,-1.3666,-1.4652,-146.52,RBRK270108C00167500,,,,,,,,illiquid
+11:23:25,FCX,rules,long,2026-12-31 10:02,56.83,56.8584,57.6566,56.3795,2026-12-31 11:06,56.379524999999994,56.3513,stop,-0.7927,-0.8918,-89.18,FCX270108C00057000,,,,,,,,illiquid
+11:23:25,FCX,rules_news,long,2026-12-31 10:02,56.83,56.8584,57.6566,56.3795,2026-12-31 11:06,56.379524999999994,56.3513,stop,-0.7927,-0.8918,-89.18,FCX270108C00057000,,,,,,,,illiquid
